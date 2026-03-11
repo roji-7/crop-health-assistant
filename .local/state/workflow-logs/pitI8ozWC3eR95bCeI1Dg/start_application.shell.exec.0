@@ -1,0 +1,30 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K7:42:16 AM [express] serving on port 5000
+Defaulting to 'auto' which will select the first provider available for the model, sorted by the user's order in https://hf.co/settings/inference-providers.
+Auto selected provider: hf-inference
+InferenceClientProviderApiError: Failed to perform inference: This authentication method does not have sufficient permissions to call Inference Providers on behalf of user lazogu
+    at innerRequest [90m(file:///home/runner/workspace/[39mnode_modules/[4m@huggingface/inference[24m/dist/esm/utils/request.js:45:23[90m)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async imageClassification [90m(file:///home/runner/workspace/[39mnode_modules/[4m@huggingface/inference[24m/dist/esm/tasks/cv/imageClassification.js:13:27[90m)[39m
+    at async <anonymous> [90m(/home/runner/workspace/[39mserver/routes.ts:74:22[90m)[39m {
+  httpRequest: {
+    url: [32m'https://router.huggingface.co/hf-inference/models/linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification'[39m,
+    method: [32m'POST'[39m,
+    headers: {
+      Authorization: [32m'Bearer [redacted]'[39m,
+      [32m'User-Agent'[39m: [32m'@huggingface/inference/4.13.15'[39m
+    },
+    body: [32m'[Blob or ArrayBuffer]'[39m
+  },
+  httpResponse: {
+    requestId: [32m'Root=1-69b11d19-5680376019aa4939615e5e06'[39m,
+    status: [33m403[39m,
+    body: {
+      error: [32m'This authentication method does not have sufficient permissions to call Inference Providers on behalf of user lazogu'[39m
+    }
+  }
+}
+7:43:21 AM [express] POST /api/analyses 500 in 247ms :: {"message":"Internal server error"}
